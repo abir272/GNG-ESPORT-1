@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMENgoX | Free Fire Tournament</title>
+  <style>
+    :root{
+      --bg:#0b0f1a; --card:#11162a; --pri:#5cffb0; --sec:#6aa8ff; --txt:#e7ebff; --mut:#9aa3c7;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu}
+    body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,#1a235a33,transparent),var(--bg);color:var(--txt);}
+    header{padding:24px 16px;text-align:center}
+    .logo{font-size:40px;font-weight:800;letter-spacing:1px}
+    .logo span{color:var(--pri)}
+    .type{display:inline-block;border-right:3px solid var(--pri);padding-right:6px;animation:blink .9s infinite}
+    @keyframes blink{50%{border-color:transparent}}
+    main{display:grid;grid-template-columns:1fr;gap:16px;max-width:1100px;margin:auto;padding:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,#0f1430,#0b1026);border:1px solid #1c2450;border-radius:18px;padding:16px;box-shadow:0 10px 30px #0006}
+    h2{margin:0 0 8px 0}
+    p{color:var(--mut)}
+    label{font-size:14px;color:var(--mut)}
+    input,button,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #24307a;background:#0a1030;color:var(--txt)}
+    input:focus,select:focus{outline:none;border-color:var(--sec)}
+    button{background:linear-gradient(135deg,var(--pri),var(--sec));color:#06121a;font-weight:700;border:none;cursor:pointer}
+    button.ghost{background:#0a1030;color:var(--txt);border:1px dashed #2a3a9a}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hidden{display:none}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid #1b2460;padding:10px;text-align:left}
+    th{color:#cfe2ff}
+    footer{text-align:center;color:var(--mut);padding:20px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#0a1030;border:1px solid #24307a;color:#bcd}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="https://i.imgur.com/4QfKuz1.png" alt="logo" style="height:60px;vertical-align:middle;margin-right:10px" />
+      <span class="type" id="type"></span>
+    </div>
+    <div class="badge">Free Fire Tournament Registration • Mobile Optimized</div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- Registration -->
+      <div class="card">
+        <h2>Player Registration</h2>
+        <p id="status">Registration is <b>OPEN</b></p>
+        <div class="row">
+          <div>
+            <label>Team Name</label>
+            <input id="team" placeholder="Team GAMENgoX" />
+          </div>
+          <div>
+            <label>Player Name</label>
+            <input id="pname" placeholder="Your name" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>In-Game Name (IGN)</label>
+            <input id="ign" placeholder="Free Fire IGN" />
+          </div>
+          <div>
+            <label>UID</label>
+            <input id="uid" placeholder="Free Fire UID" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Phone</label>
+            <input id="phone" placeholder="01XXXXXXXXX" />
+          </div>
+          <div>
+            <label>Mode</label>
+            <select id="mode"><option>Solo</option><option>Duo</option><option>Squad</option></select>
+          </div>
+        </div>
+        <br/>
+        <button onclick="register()">Register Now</button>
+        <p id="msg"></p>
+      </div>
+          <div>
+            <label>In‑Game Name (IGN)</label>
+            <input id="ign" placeholder="Free Fire IGN" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>UID</label>
+            <input id="uid" placeholder="Free Fire UID" />
+          </div>
+          <div>
+            <label>Phone</label>
+            <input id="phone" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+        <label>Mode</label>
+        <select id="mode">
+          <option>Solo</option><option>Duo</option><option>Squad</option>
+        </select>
+        <br/><br/>
+        <button onclick="register()">Register Now</button>
+        <p id="msg"></p>
+      </div>
+
+      <!-- Admin Login -->
+      <div class="card">
+        <h2>Admin Panel</h2>
+        <p>Only admin can enter.</p>
+        <label>Admin Password</label>
+        <input id="apass" type="password" placeholder="Admin password" />
+        <br/><br/>
+        <button class="ghost" onclick="adminLogin()">Login</button>
+        <p class="badge">Default password: <b>GAMENgoX@123</b></p>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="card hidden" id="admin">
+      <h2>Registrations</h2>
+      <p>Total: <span id="total">0</span></p>
+      <div class="row">
+        <input id="newpass" type="password" placeholder="New admin password" />
+        <button onclick="changePass()">Change Password</button>
+      </div>
+      <br/>
+      <table>
+      <h2>Registrations</h2>
+      <p>Total: <span id="total">0</span></p>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Name</th><th>IGN</th><th>UID</th><th>Phone</th><th>Mode</th><th>Time</th></tr>
+        </thead>
+        <tbody id="list"></tbody>
+      </table>
+      <br/>
+      <button class="ghost" onclick="exportCSV()">Export CSV</button>
+      <button onclick="toggleClose()">Open / Close Registration</button>
+      <button onclick="resetAll()">Clear All</button>
+    </div>
+  </main>
+
+  <footer>© GAMENgoX</footer>
+
+<script>
+  // Typing Effect
+  const text = 'GAMENgoX'; let i=0;
+  const t = document.getElementById('type');
+  (function type(){ if(i<=text.length){ t.textContent=text.slice(0,i++); setTimeout(type,120);} })();
+
+  // Storage
+  const KEY='gamen_gx_regs';
+  const CLOSE_KEY='gamen_gx_close';
+  const PASS_KEY='gamen_gx_pass';
+  if(!localStorage.getItem(PASS_KEY)) localStorage.setItem(PASS_KEY,btoa('GAMENgoX@123'));
+
+  function getData(){ return JSON.parse(localStorage.getItem(KEY)||'[]'); }
+  function setData(d){ localStorage.setItem(KEY,JSON.stringify(d)); }
+
+  function register(){
+    if(localStorage.getItem(CLOSE_KEY)==='1'){ msg.textContent='Registration closed'; return; }
+    const d={ team:team.value.trim(), name:pname.value.trim(), ign:ign.value.trim(), uid:uid.value.trim(), phone:phone.value.trim(), mode:mode.value, time:new Date().toLocaleString() };
+    if(!d.team||!d.name||!d.ign||!d.uid||!d.phone){ msg.textContent='Please fill all fields'; return; }
+    const all=getData(); all.push(d); setData(all);
+    msg.textContent='Registration successful!';
+    team.value=pname.value=ign.value=uid.value=phone.value='';
+  };
+    if(!d.name||!d.ign||!d.uid||!d.phone){ msg.textContent='Please fill all fields'; return; }
+    const all=getData(); all.push(d); setData(all);
+    msg.textContent='Registration successful!';
+    pname.value=ign.value=uid.value=phone.value='';
+  }
+
+  function adminLogin(){
+    const saved = localStorage.getItem(PASS_KEY);
+    const hash = btoa(apass.value);
+    if(hash===saved){
+      document.getElementById('admin').classList.remove('hidden'); render();
+    } else alert('Wrong password');
+  } else alert('Wrong password');
+  }
+
+  function render(){
+    const all=getData(); total.textContent=all.length; list.innerHTML='';
+    all.forEach((r,i)=>{
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${i+1}</td><td>${r.team}</td><td>${r.name}</td><td>${r.ign}</td><td>${r.uid}</td><td>${r.phone}</td><td>${r.mode}</td><td>${r.time}</td>`;
+      list.appendChild(tr);
+    });
+  }</td><td>${r.name}</td><td>${r.ign}</td><td>${r.uid}</td><td>${r.phone}</td><td>${r.mode}</td><td>${r.time}</td>`;
+      list.appendChild(tr);
+    });
+  }
+
+  function resetAll(){ if(confirm('Delete all registrations?')){ setData([]); render(); }}
+
+  function exportCSV(){
+    const all=getData();
+    let csv='Team,Name,IGN,UID,Phone,Mode,Time
+';
+    all.forEach(r=>csv+=`${r.team},${r.name},${r.ign},${r.uid},${r.phone},${r.mode},${r.time}
+`);
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='registrations.csv'; a.click();
+  },${r.ign},${r.uid},${r.phone},${r.mode},${r.time}\n`);
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='registrations.csv'; a.click();
+  }
+</script>
+</body>
+</html>
